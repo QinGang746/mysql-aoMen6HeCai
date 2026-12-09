@@ -1,0 +1,14 @@
+{
+  "_说明_用途": "01-pack-release打包工具.bat 的配置文件：把 Next.js 项目源码打成发版 zip（上传 Linux 服务器用）。只需改下面两个路径。",
+  "_说明_用法": "改好路径后，双击 01-pack-release打包工具.bat 即可（也可命令行运行：01-pack-release打包工具.bat \"D:\\其它输出目录\" 临时覆盖 outputDir）。",
+  "_说明_打包内容": "只打 app、components、lib 三个目录 + package.json、package-lock.json、next.config.ts、tsconfig.json、postcss.config.mjs、.env.example（有 DEPLOY.md 也带上）。绝不打 node_modules、.next、.env.local。",
+  "_说明_自动处理": "自动把 package-lock.json 里的网易内网源(npm.nie.netease.com)替换成 npmmirror（只改打包副本，不动项目原文件）；开发目录没有 .env.example 时自动生成默认模板。",
+  "_说明_产物": "<outputDir>\\lottery-release-年月日-时分.zip，按时间戳命名，不覆盖旧包。",
+  "_说明_服务器注意": "服务器是 CentOS 8(glibc 2.28)，构建必须用：npx next build --webpack（详见《数据看板项目-部署踩坑与升级手册.md》）。",
+
+  "_说明_outputDir": "【必填】zip 输出目录，不存在会自动创建。JSON 里反斜杠要写成双反斜杠 \\\\。",
+  "outputDir": "E:\\qgTest_ClaudeCode\\mysql-aoMen6HeCai\\2.3-项目-发版包",
+
+  "_说明_sourceDir": "【项目源码目录】必须是有 package.json 的那个目录（如 ...-product）。留空则使用运行 bat 时所在的目录（双击 bat 时是 scripts 目录，会报错，所以建议填写）。",
+  "sourceDir": "E:\\qgTest_ClaudeCode\\mysql-aoMen6HeCai-product"
+}

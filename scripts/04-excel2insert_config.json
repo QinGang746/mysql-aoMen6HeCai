@@ -1,0 +1,49 @@
+{
+    "_说明": [
+        "===== excel2insert 使用说明 =====",
+        "",
+        "【作用】把「历史记录：YY年-MM月.xlsx」格式的预测 Excel 转成 MySQL INSERT 语句（.sql）。",
+        "",
+        "【启动方式】",
+        "  1. 双击 04-excel2insert预测Excel转SQL.bat：按本配置文件处理全部输入，结束后窗口会暂停，按任意键关闭。",
+        "  2. 命令行运行并带参数（参数优先级高于本文件）：",
+        "     04-excel2insert预测Excel转SQL.bat --input \"E:\\xxx\\历史记录：26年-07月.xlsx\" --output-dir \"E:\\out\"",
+        "     可用参数：--config 配置文件  --input xlsx(可多次)  --output-dir 目录  --name-pattern 命名规范  --table 表名",
+        "  3. 不想暂停窗口：先设置环境变量 EXCEL2INSERT_NOPAUSE=1 再运行。",
+        "",
+        "【配置项说明】",
+        "  input.dir       输入目录。相对路径以本配置文件所在目录为基准。",
+        "  input.files     要处理的文件列表，留空 [] 则处理 input.dir 下全部 .xlsx。可写：",
+        "                    文件名：\"历史记录：26年-07月.xlsx\"（相对 input.dir）",
+        "                    通配符：\"历史记录：26年-0[67]月.xlsx\"",
+        "                    绝对路径：\"E:/xxx/历史记录：26年-06月.xlsx\"",
+        "  output.dir      输出目录，不存在会自动创建。",
+        "  output.name_pattern  输出文件名规范，留空则用默认 insert_{table}_{start}_{end}.sql。",
+        "                    占位符：{start} 起始月(YYYY-MM)  {end} 结束月  {table} 表名  {date} 运行时间(yyyyMMdd-HHmmss)",
+        "  database        目标数据库名，写入 SQL 开头的 USE 语句。",
+        "  table           目标表名。",
+        "  batch_size      每条 INSERT 包含的行数，默认 300。",
+        "",
+        "【输出规则】",
+        "  - 同名文件已存在时不覆盖，自动追加 -v2、-v3 ...",
+        "  - 无法判定预测类型的行不写入 SQL，写入同名的「-跳过记录.txt」，需人工核对原表。",
+        "  - 同一次运行中唯一键重复的行只保留第一条。",
+        "  - 文件名中的月份之外的行（相邻月份文件的月末溢出）会被丢弃，避免与下月文件重复。",
+        "  - 语句使用 ON DUPLICATE KEY UPDATE：重复执行只更新，不会重复插入。",
+        "",
+        "【退出码】0 成功；1 参数/配置/文件错误；2 没有可录入的数据。",
+        "",
+        "【注意】本工具不连接数据库，只生成 .sql，需要你自己执行。执行前请先确认表结构是当前版本。"
+    ],
+    "input": {
+        "dir": "E:\\qgTest_ClaudeCode\\mysql-aoMen6HeCai",
+        "files": ["历史记录：26年-07月.xlsx"]
+    },
+    "output": {
+        "dir": "E:\\qgTest_ClaudeCode\\mysql-aoMen6HeCai\\scripts",
+        "name_pattern": "lottery_预测记录(prediction_record)-{start}_{end}.sql"
+    },
+    "database": "lottery",
+    "table": "prediction_record",
+    "batch_size": 300
+}

@@ -1,0 +1,19 @@
+{
+    "api": {
+        "url": "https://kj.9bkj.com:1888/kj",
+        "method": "POST",
+        "timeout": 300,
+        "headers": {
+            "Content-Type": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "Accept": "application/json, text/plain, */*",
+            "Referer": "https://9.48kk50.com:1888/"
+        },
+        "body": {
+            "g": "am"
+        }
+    },
+    "output": {
+        "file_pattern": "历史开奖记录-{year}.txt"
+    }
+}

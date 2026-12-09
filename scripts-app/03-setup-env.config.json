@@ -1,0 +1,47 @@
+{
+  "_说明_用途": "03-setup-env检查并安装环境.bat 的配置：检查/安装 Node 24、JDK 21、Android SDK，并配置 JAVA_HOME / ANDROID_HOME / PATH；可选安装 iTunes 与 Sideloadly。",
+  "_说明_appDir": "【必填】Capacitor App 工程目录（有 package.json 的那个）。可写相对路径（相对本文件所在目录）。",
+  "appDir": "E:\\qgTest_ClaudeCode\\mysql-aoMen6HeCai-product-app",
+
+  "_说明_target": "版本要求。Node 24 是 Capacitor 9 CLI 的最低要求；JDK 21 是 Capacitor 9 / Gradle 9.8 的要求；compileSdk 来自 App 工程 android/variables.gradle。",
+  "target": {
+    "nodeMajor": 24,
+    "javaMajor": 21,
+    "compileSdk": 37
+  },
+
+  "_说明_javaHome": "指定 JDK 目录（含 bin\\java.exe）。留空会自动探测 JAVA_HOME、Android Studio JBR、Program Files 下的 JDK 21+。",
+  "javaHome": "",
+
+  "_说明_androidSdk": "指定 Android SDK 目录（含 platforms）。留空会自动探测 ANDROID_HOME / ANDROID_SDK_ROOT / %LOCALAPPDATA%\\Android\\Sdk；都没有时安装到 %LOCALAPPDATA%\\Android\\Sdk。",
+  "androidSdk": "",
+
+  "_说明_install": "缺什么时是否允许安装。true 也会先询问；加 --yes 才自动确认。",
+  "_说明_install.node": "用 winget 安装 Node.js LTS（>=24）。",
+  "_说明_install.java": "用 winget 安装 Eclipse Temurin JDK 21（失败会尝试 Microsoft OpenJDK 21）。",
+  "_说明_install.androidSdk": "下载 Google 官方 command-line tools，并用 sdkmanager 安装 platform-tools / platforms;android-37 / build-tools;37.x，自动接受许可协议。",
+  "_说明_install.itunes": "用 winget 安装 iTunes（已经装了「Apple 设备」App 时会跳过）。",
+  "_说明_install.sideloadly": "从 sideloadly.io 下载安装程序并运行（需要你在安装向导里点下一步）。",
+  "install": {
+    "node": true,
+    "java": true,
+    "androidSdk": true,
+    "itunes": true,
+    "sideloadly": true
+  },
+
+  "_说明_setUserEnv": "true = 把 JAVA_HOME / ANDROID_HOME / ANDROID_SDK_ROOT 和 SDK 工具路径写入“用户环境变量”（不需要管理员，新终端生效）；false 只设置当前进程。",
+  "setUserEnv": true,
+
+  "_说明_backupDir": "修改用户环境变量前，把旧值备份到这个目录（相对本文件所在目录）。按时间戳命名，不覆盖旧备份。",
+  "backupDir": "env-backup",
+
+  "_说明_downloadDir": "下载缓存目录（相对本文件所在目录）。Android 命令行工具 zip、Sideloadly 安装包会先查这里；存在且 zip/大小/SHA256 校验通过就复用，不再下载。",
+  "downloadDir": "downloads",
+
+  "_说明_cmdlineToolsUrl": "可选：自定义 Android command-line tools 下载地址。留空时自动尝试 Google 官方几个版本（13114758 / 12700392 / 11076708）。",
+  "cmdlineToolsUrl": "",
+
+  "_说明_wingetSource": "winget 包源，默认 winget。如果公司源有同名包冲突，保持 winget 可避免装错。",
+  "wingetSource": "winget"
+}

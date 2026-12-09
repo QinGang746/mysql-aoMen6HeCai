@@ -1,0 +1,56 @@
+{
+  "_说明_用途": "01-build-apk打包APK.bat 的配置：检查环境 → Capacitor 同步 → gradlew 打包 → 把 APK 复制到输出目录并写 SHA256。",
+  "_说明_appDir": "【必填】Capacitor App 工程目录（有 package.json 和 android/ 的那个）。可写相对路径（相对本文件所在目录）。",
+  "appDir": "E:\\qgTest_ClaudeCode\\mysql-aoMen6HeCai-product-app",
+
+  "_说明_outputDir": "【必填】APK 输出目录，不存在会自动创建。JSON 里反斜杠要写成双反斜杠 \\\\。",
+  "outputDir": "E:\\qgTest_ClaudeCode\\mysql-aoMen6HeCai\\2.4-App-安装包",
+
+  "_说明_namePattern": "APK 文件名模板，占位符：{versionName}、{versionCode}、{variant}（debug/release）、{stamp}。同名已存在会自动加 -v2、-v3，不覆盖旧包。",
+  "namePattern": "数据看板-{versionName}-{variant}-{stamp}.apk",
+
+  "_说明_writeSha256": "true = 每个 APK 旁边写一个同名 .sha256（大写哈希 + 两个空格 + 文件名）。",
+  "writeSha256": true,
+
+  "_说明_serverUrl": "打包前执行 cap sync 时用 CAP_SERVER_URL 覆盖服务器地址；留空则沿用 capacitor.config.js 里的地址。只影响本次同步，不改 capacitor.config.js。",
+  "serverUrl": "http://47.109.81.202:3000",
+
+  "_说明_syncBeforeBuild": "true = 构建前执行 npm run sync:android（把 capacitor.config.js / 占位页 / 插件同步进 android/）。改地址或插件后建议保持 true。",
+  "syncBeforeBuild": true,
+
+  "_说明_cleanBeforeBuild": "true = 构建前先 gradlew clean（全量重编，慢；遇到奇怪的缓存问题时再开）。",
+  "cleanBeforeBuild": false,
+
+  "_说明_autoInstall": "true = 发现 node_modules 里没有 Capacitor 时自动执行 npm install。",
+  "autoInstall": true,
+
+  "_说明_javaHome": "JDK 目录（含 bin\\java.exe）。留空时依次找 JAVA_HOME、Android Studio 自带 jbr、PATH 里的 java。Capacitor 9 / Gradle 9.8 建议 JDK 21。",
+  "javaHome": "",
+  "_说明_minJavaMajor": "要求的最低 Java 主版本。默认 21；确实要用低版本试构建时，把 allowLowerJava 设为 true。",
+  "minJavaMajor": 21,
+  "_说明_allowLowerJava": "true = Java 低于 minJavaMajor 只提示、不阻断（不保证构建成功）。",
+  "allowLowerJava": false,
+
+  "_说明_androidSdk": "Android SDK 目录（含 platforms）。留空时依次找 ANDROID_HOME、ANDROID_SDK_ROOT、%LOCALAPPDATA%\\Android\\Sdk、C/D/E:\\Android\\Sdk。",
+  "androidSdk": "",
+
+  "_说明_build": "默认构建哪些包。debug=true/release=false 时双击只打 debug；命令行 --release / --both 可临时覆盖。",
+  "build": {
+    "debug": true,
+    "release": false
+  },
+
+  "_说明_signing": "Release 签名。四个字段都填且 keystore 存在才会自动签名（通过 Gradle 注入参数，不修改 build.gradle）。没有签名文件时保持 release=false。",
+  "_说明_signing.keystore": "签名文件路径（.jks/.keystore），可写相对路径（相对本文件所在目录）。",
+  "_说明_signing.storePassword": "keystore 密码（明文，请勿提交/分享本文件）。",
+  "_说明_signing.keyAlias": "密钥别名。",
+  "_说明_signing.keyPassword": "密钥密码。",
+  "_说明_signing.allowUnsignedRelease": "true = 签名没配全也允许构建未签名 release 包（app-release-unsigned.apk，不能直接安装）。",
+  "signing": {
+    "keystore": "",
+    "storePassword": "",
+    "keyAlias": "",
+    "keyPassword": "",
+    "allowUnsignedRelease": false
+  }
+}

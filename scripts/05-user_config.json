@@ -1,0 +1,67 @@
+{
+    "_说明": [
+        "用户账号 SQL 生成器的配置文件（由 scripts/05-user_gen_sql.py 读取）。JSON 不支持注释，所以说明写在以 _ 开头的字段里，程序会忽略它们。",
+        "【安全提醒】本文件里的 password 是明文，请妥善保管，不要提交到公开仓库；生成的 SQL 里只有 bcrypt 哈希，没有明文。",
+        "如果不想在配置里放明文，把 password 换成 password_hash（已经是 bcrypt 哈希，以 $2b$/$2a$/$2y$ 开头），程序会原样写入 SQL。",
+        "users 里每个账号的字段：username 必填；password 和 password_hash 二选一；role 可选 super_admin/admin/user（默认 user）；",
+        "  status 0禁用 1正常 2待激活 3锁定（默认 1）；is_builtin 内置账号 1/0（内置账号必须是 super_admin）；must_change_pwd 下次登录必须改密 1/0；",
+        "  nickname、email、phone、remark 可选；register_source 可选 self/admin/system（不写则用下面的 default_register_source）。",
+        "生成的 SQL 用 INSERT ... ON DUPLICATE KEY UPDATE：登录名已存在就更新密码、角色、状态等（以本配置为准），不存在就新增，可重复执行。",
+        "每次运行都会重新随机加盐，所以同一个密码每次生成的哈希都不同，这是正常的。"
+    ],
+    "database": "lottery",
+    "table": "conf_user_account",
+    "bcrypt_rounds": 12,
+    "default_register_source": "admin",
+    "output_dir": "../init-platformData/incremental-已有库增量",
+    "output_file": "lottery_user-账号初始化.sql",
+    "users": [
+        {
+            "username": "admin",
+            "password": "Ab123456",
+            "role": "super_admin",
+            "nickname": "超级管理员",
+            "status": 1,
+            "is_builtin": 1,
+            "must_change_pwd": 1,
+            "register_source": "system",
+            "remark": "系统内置超级管理员"
+        },
+        {
+            "username": "刚总",
+            "password": "Ab123456",
+            "role": "super_admin",
+            "nickname": "刚总",
+            "status": 1,
+            "must_change_pwd": 1,
+            "remark": "手工创建"
+        },
+        {
+            "username": "小猪",
+            "password": "123456",
+            "role": "admin",
+            "nickname": "小猪",
+            "status": 1,
+            "must_change_pwd": 1,
+            "remark": "手工创建"
+        },
+        {
+            "username": "刘大漂亮",
+            "password": "123456",
+            "role": "user",
+            "nickname": "刘大漂亮",
+            "status": 1,
+            "must_change_pwd": 1,
+            "remark": "手工创建"
+        },
+        {
+            "username": "强子",
+            "password": "qq123456",
+            "role": "user",
+            "nickname": "强子",
+            "status": 1,
+            "must_change_pwd": 0,
+            "remark": "手工创建"
+        }
+    ]
+}
