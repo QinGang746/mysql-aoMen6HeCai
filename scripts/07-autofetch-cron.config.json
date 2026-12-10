@@ -1,0 +1,49 @@
+{
+  "_说明_用途": "07-autofetch-cron自动采集定时.bat 的配置：SSH 登录服务器，生成/复用 cron 密钥，更新数据库总开关与时间点，写入 crontab（按时间点自动调用 /api/system/autofetch/cron），可选立即测试。",
+  "_说明_host": "【必填】服务器公网 IP。留空时双击后会提示输入一次，并自动写回本文件。",
+  "_说明_user": "SSH 登录用户，一般是 root。",
+  "_说明_port": "SSH 端口，默认 22。",
+  "_说明_password": "【可选】SSH 密码。填了走 PuTTY pscp/plink 自动登录（密码用 -pwfile 传递）；留空则用 keyFile 或运行时手输密码。明文保存，请勿提交/分享本文件。",
+  "_说明_hostKey": "【建议】服务器主机密钥指纹，防止连到假服务器。服务器重装后要更新。留空则首次连接时 plink 会提示确认。",
+  "_说明_keyFile": "私钥文件，可写相对路径（相对本文件所在目录）。默认复用 02-server-upgrade 的私钥。",
+  "_说明_plinkPath": "PuTTY plink.exe 路径（可选，找不到会自动去 Program Files 里找）。",
+  "_说明_pscpPath": "PuTTY pscp.exe 路径（可选，同上）。",
+  "_说明_localScript": "本机要上传的服务器脚本，相对路径按本文件所在目录解析。",
+  "_说明_remoteScript": "脚本上传到服务器后的路径（保持 ASCII，避免远端编码问题）。",
+  "_说明_paths.project": "服务器项目目录（含 .env.local / package.json）。",
+  "_说明_paths.mysqlHome": "服务器 MySQL 安装目录（用于找 mysql 客户端；找不到会回退 PATH 里的 mysql）。",
+  "_说明_runtime.pm2Name": "pm2 进程名。",
+  "_说明_runtime.appPort": "应用端口，cron 用 http://127.0.0.1:<端口>/api/system/autofetch/cron 触发。",
+  "_说明_runtime.restartPm2": "true = 配好后重启 pm2 让新密钥生效（站点中断约 1-2 秒）；false = 不重启。",
+  "_说明_autofetch.times": "【必填】采集时间点，HH:MM 逗号分隔。会按分钟聚合写入 crontab；同时写入数据库 autofetch_times（页面展示用）。",
+  "_说明_autofetch.enabled": "true = 同时把数据库总开关 autofetch_enabled 置 1；false = 置 0（cron 调用会被跳过）。",
+  "_说明_autofetch.logFile": "cron 执行日志路径；无权限写时自动回退到 ~/autofetch-cron.log。",
+
+  "host": "47.109.81.202",
+  "user": "root",
+  "port": 22,
+  "password": "",
+  "hostKey": "SHA256:LnRJYcYiGk5ns4BjqNhCLFjPIuuJQ1m+JR8PEDsCFnI",
+  "keyFile": "02-server-upgrade私钥.pem",
+  "plinkPath": "C:\\Program Files\\PuTTY\\plink.exe",
+  "pscpPath": "C:\\Program Files\\PuTTY\\pscp.exe",
+  "localScript": "07-autofetch-cron.sh",
+  "remoteScript": "/usr/qgTest/qgTest-autofetch-cron.sh",
+
+  "paths": {
+    "project": "/usr/qgTest/2.1.0-aoMenProduct",
+    "mysqlHome": "/usr/qgTest/1.1.0-Mysql8.4.13"
+  },
+
+  "runtime": {
+    "pm2Name": "aomen",
+    "appPort": 3000,
+    "restartPm2": true
+  },
+
+  "autofetch": {
+    "times": "09:30,12:30,15:30,17:30,19:30,20:30",
+    "enabled": true,
+    "logFile": "/var/log/autofetch-cron.log"
+  }
+}
