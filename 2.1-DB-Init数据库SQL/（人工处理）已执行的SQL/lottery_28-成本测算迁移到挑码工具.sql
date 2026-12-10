@@ -35,3 +35,31 @@ ON DUPLICATE KEY UPDATE
   `parent_code`=VALUES(`parent_code`), `title`=VALUES(`title`), `path`=VALUES(`path`),
   `menu_type`=VALUES(`menu_type`), `menu_scope`=VALUES(`menu_scope`),
   `sort_order`=VALUES(`sort_order`), `status`=VALUES(`status`), `mobile_visible`=VALUES(`mobile_visible`);
+
+-- lottery_29-成本测算迁移到挑码工具.sql
+-- 把「成本测算」从 重点关注（system.decision.cost）移动到 挑码工具 第 4 个 Tab：
+--   新权限：admin.picker.cost（business，parent=admin.picker）
+--   旧 Tab：system.decision.cost 停用（status=0）
+--   回填：已有 admin.picker 页面授权的用户补 admin.picker.cost
+
+SET NAMES utf8mb4;
+USE lottery;
+
+-- 1) 停用旧的系统工具侧 Tab
+UPDATE `conf_menu` SET `status` = 0 WHERE `code` = 'system.decision.cost';
+
+-- 2) 新增挑码工具第 4 个 Tab
+INSERT INTO `conf_menu`
+  (`code`, `parent_code`, `title`, `path`, `menu_type`, `menu_scope`, `sort_order`, `status`, `mobile_visible`)
+VALUES
+  ('admin.picker.cost', 'admin.picker', '成本测算', NULL, 'tab', 'business', 40, 1, 1)
+ON DUPLICATE KEY UPDATE
+  `parent_code`=VALUES(`parent_code`), `title`=VALUES(`title`), `path`=VALUES(`path`),
+  `menu_type`=VALUES(`menu_type`), `menu_scope`=VALUES(`menu_scope`),
+  `sort_order`=VALUES(`sort_order`), `status`=VALUES(`status`), `mobile_visible`=VALUES(`mobile_visible`);
+
+-- 3) 回填：已有挑码工具页面授权的用户补成本测算 Tab
+INSERT IGNORE INTO `conf_user_menu` (`user_id`, `menu_code`, `created_by`)
+SELECT um.user_id, 'admin.picker.cost', um.created_by
+  FROM `conf_user_menu` um
+ WHERE um.menu_code = 'admin.picker';
